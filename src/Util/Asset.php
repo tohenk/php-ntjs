@@ -3,7 +3,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2016-2025 Toha <tohenk@yahoo.com>
+ * Copyright (c) 2015-2026 Toha <tohenk@yahoo.com>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of
  * this software and associated documentation files (the "Software"), to deal in
@@ -66,6 +66,11 @@ class Asset
     protected $dirs = [];
 
     /**
+     * @var array
+     */
+    protected $params = [];
+
+    /**
      * Constructor.
      *
      * @param string $repository
@@ -117,6 +122,30 @@ class Asset
     }
 
     /**
+     * Get query string parameters.
+     *
+     * @return array
+     */
+    public function getParams()
+    {
+        return $this->params;
+    }
+
+    /**
+     * Set query string parameter.
+     *
+     * @param string $name
+     * @param string $value
+     * @return \NTLAB\JS\Util\Asset
+     */
+    public function setParam($name, $value)
+    {
+        $this->params[$name] = $value;
+
+        return $this;
+    }
+
+    /**
      * Set asset path.
      *
      * @param string $asset  Asset type
@@ -135,6 +164,26 @@ class Asset
         }
 
         return $this;
+    }
+
+    /**
+     * Get asset key.
+     *
+     * @return string
+     */
+    public function getAssetKey()
+    {
+        return $this->alias ? $this->alias : $this->repository;
+    }
+
+    /**
+     * Get CDN.
+     *
+     * @return \NTLAB\JS\Util\CDN
+     */
+    public function getCdn()
+    {
+        return $this->manager->getCdn($this->getAssetKey());
     }
 
     /**
@@ -266,7 +315,7 @@ class Asset
     {
         if ($this->isLocal($name)) {
             // check cdn if exist
-            if ($cdn = $this->manager->getCdn($this->alias ? $this->alias : $this->repository)) {
+            if ($cdn = $this->getCdn()) {
                 if ($file = $cdn->get($asset, $name, $this->getDirName($asset))) {
                     return $this->fixExtension($asset, $file);
                 }

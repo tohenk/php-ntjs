@@ -3,7 +3,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2015-2025 Toha <tohenk@yahoo.com>
+ * Copyright (c) 2015-2026 Toha <tohenk@yahoo.com>
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of
  * this software and associated documentation files (the "Software"), to deal in
@@ -608,8 +608,16 @@ abstract class Script
     public function generateAsset($name, $type, $asset = null)
     {
         $asset = $asset ?: $this->getAsset();
+        $assetName = $asset->get($type, $name);
+        if (!empty($params = $asset->getParams())) {
+            $queryString = [];
+            foreach ($params as $k => $v) {
+                $queryString[] = sprintf('%s=%s', $k, $v);
+            }
+            $assetName .= (false !== strpos($assetName, '?') ? '&' : '?').implode('&', $queryString);
+        }
 
-        return $asset->get($type, $name);
+        return $assetName;
     }
 
     /**
