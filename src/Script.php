@@ -1012,6 +1012,17 @@ abstract class Script
     }
 
     /**
+     * Add script at default position.
+     *
+     * @param string $script  The javascript
+     * @return \NTLAB\JS\Script
+     */
+    public function addDefault($script)
+    {
+        return $this->add($this->addDebugInfo($script), Repository::POSITION_DEFAULT, false);
+    }
+
+    /**
      * Add script at initializer position.
      *
      * @param string $script  The javascript
