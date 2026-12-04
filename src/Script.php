@@ -995,14 +995,18 @@ abstract class Script
      *
      * @param string $script  The javascript
      * @param string $position  The position script will be added
+     * @param bool $debugInfo  Add debug information
      * @return \NTLAB\JS\Script
      */
-    public function add($script, $position = Repository::POSITION_LATE)
+    public function add($script, $position = Repository::POSITION_LATE, $debugInfo = true)
     {
         if (self::$defaultOptions['autoInclude']) {
             $this->includeScript();
         }
-        $this->useScript($this->addDebugInfo($script), $position);
+        if ($debugInfo) {
+            $script = $this->addDebugInfo($script);
+        }
+        $this->useScript($script, $position);
 
         return $this;
     }
@@ -1015,7 +1019,7 @@ abstract class Script
      */
     public function addInitializer($script)
     {
-        return $this->add($script, Repository::POSITION_INITIALIZER);
+        return $this->add($this->addDebugInfo($script), Repository::POSITION_INITIALIZER, false);
     }
 
     /**
@@ -1026,7 +1030,7 @@ abstract class Script
      */
     public function addLate($script)
     {
-        return $this->add($script, Repository::POSITION_LATE);
+        return $this->add($this->addDebugInfo($script), Repository::POSITION_LATE, false);
     }
 
     /**
@@ -1037,7 +1041,7 @@ abstract class Script
      */
     public function addLast($script)
     {
-        return $this->add($script, Repository::POSITION_LAST);
+        return $this->add($this->addDebugInfo($script), Repository::POSITION_LAST, false);
     }
 
     /**
