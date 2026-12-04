@@ -47,7 +47,7 @@ abstract class Script
     /**
      * @var string
      */
-    protected $position = Repository::POSITION_LAST;
+    protected $position = Repository::POSITION_DEFAULT;
 
     /**
      * @var array
@@ -361,7 +361,7 @@ abstract class Script
      * @param string $position  The position
      * @return \NTLAB\JS\Script
      */
-    protected function setPosition($position = Repository::POSITION_LAST)
+    protected function setPosition($position)
     {
         $this->position = $position;
 
@@ -452,7 +452,7 @@ abstract class Script
     {
         $this->includeAssets();
         if ($script = $this->getScript()) {
-            $this->useScript($this->addDebugInfo($script, static::DBG_CLASS));
+            $this->useScript($this->addDebugInfo($script, static::DBG_CLASS), $this->position);
         }
         $this->getInitScript();
 
@@ -997,7 +997,7 @@ abstract class Script
      * @param string $position  The position script will be added
      * @return \NTLAB\JS\Script
      */
-    public function add($script, $position = Repository::POSITION_LAST)
+    public function add($script, $position = Repository::POSITION_LATE)
     {
         if (self::$defaultOptions['autoInclude']) {
             $this->includeScript();
@@ -1005,6 +1005,39 @@ abstract class Script
         $this->useScript($this->addDebugInfo($script), $position);
 
         return $this;
+    }
+
+    /**
+     * Add script at initializer position.
+     *
+     * @param string $script  The javascript
+     * @return \NTLAB\JS\Script
+     */
+    public function addInitializer($script)
+    {
+        return $this->add($script, Repository::POSITION_INITIALIZER);
+    }
+
+    /**
+     * Add script at late position.
+     *
+     * @param string $script  The javascript
+     * @return \NTLAB\JS\Script
+     */
+    public function addLate($script)
+    {
+        return $this->add($script, Repository::POSITION_LATE);
+    }
+
+    /**
+     * Add script at last position.
+     *
+     * @param string $script  The javascript
+     * @return \NTLAB\JS\Script
+     */
+    public function addLast($script)
+    {
+        return $this->add($script, Repository::POSITION_LAST);
     }
 
     /**

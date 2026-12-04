@@ -32,7 +32,19 @@ class Repository
 {
     public const POSITION_FIRST = 'first';
     public const POSITION_MIDDLE = 'middle';
+    public const POSITION_DEFAULT = 'default';
+    public const POSITION_INITIALIZER = 'initializer';
+    public const POSITION_LATE = 'late';
     public const POSITION_LAST = 'last';
+
+    protected static $positions = [
+        self::POSITION_FIRST,
+        self::POSITION_MIDDLE,
+        self::POSITION_DEFAULT,
+        self::POSITION_INITIALIZER,
+        self::POSITION_LATE,
+        self::POSITION_LAST,
+    ];
 
     /**
      * @var string
@@ -190,7 +202,7 @@ class Repository
      * @param string $position  where to put new script, default to Repository::POSITION_LAST
      * @return \NTLAB\JS\Repository
      */
-    public function add($text, $position = self::POSITION_LAST)
+    public function add($text, $position = self::POSITION_LATE)
     {
         if ($text) {
             // if it was included, clear it
@@ -200,8 +212,8 @@ class Repository
             // add delimiter if necessary
             $text = $this->addDelimiter($text);
             // adjust position
-            if (!in_array($position, [static::POSITION_FIRST, static::POSITION_MIDDLE, static::POSITION_LAST])) {
-                $position = static::POSITION_LAST;
+            if (!in_array($position, self::$positions)) {
+                $position = static::POSITION_LATE;
             }
             // insert the script by position
             if (!isset($this->scripts[$position])) {
@@ -231,9 +243,9 @@ class Repository
     public function __toString()
     {
         $scripts = [];
-        foreach ([static::POSITION_FIRST, static::POSITION_MIDDLE, static::POSITION_LAST] as $position) {
+        foreach (self::$positions as $position) {
             if (isset($this->scripts[$position])) {
-                array_push($scripts, ...$this->scripts[$position]);
+                array_push($scripts, sprintf('/* --- %s --- */', $position), ...$this->scripts[$position]);
             }
         }
         if (strlen($script = implode(Escaper::getEol(), $scripts))) {
