@@ -59,6 +59,17 @@ class Escaper
     }
 
     /**
+     * Is key need to be escaped?
+     *
+     * @param string $key Object key
+     * @return bool
+     */
+    public static function isKeyEscaped($key)
+    {
+        return preg_match('/(^[0-9]|[\.\+\-\[\]\/\s])/', $key);
+    }
+
+    /**
      * Escape mixed PHP value into javascript value.
      *
      * @param mixed $value  Value to be escaped as javascript
@@ -91,7 +102,7 @@ class Escaper
                         $numKeys = false;
                         $akey = $k;
                         // quote key if contain special characters
-                        if (preg_match('/(^[0-9]|[\.\+\-\[\]\/\s])/', $akey)) {
+                        if (self::isKeyEscaped($akey)) {
                             $akey = '\''.$akey.'\'';
                         }
                         $result = $akey.(!$fn ? ': ' : '');
