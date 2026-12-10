@@ -45,6 +45,7 @@ class Repository
         self::POSITION_LATE,
         self::POSITION_LAST,
     ];
+    protected static $positionDebug = true;
 
     /**
      * @var string
@@ -245,15 +246,28 @@ class Repository
         $scripts = [];
         foreach (self::$positions as $position) {
             if (isset($this->scripts[$position])) {
-                array_push($scripts, sprintf('/* --- %s --- */', $position), ...$this->scripts[$position]);
+                if (self::$positionDebug) {
+                    $scripts[] = sprintf('/* --- %s --- */', $position);
+                }
+                array_push($scripts, ...$this->scripts[$position]);
             }
         }
-        if (strlen($script = implode(Escaper::getEol(), $scripts))) {
+        if (strlen($result = implode(Escaper::getEol(), $scripts))) {
             if ($this->useWrapper && $this->wrapper && false !== strpos($this->wrapper, '%s')) {
-                $script = sprintf($this->wrapper, Escaper::implodeAndPad(explode(Escaper::getEol(), rtrim($script)), $this->wrapSize, null));
+                $result = sprintf($this->wrapper, Escaper::implodeAndPad(explode(Escaper::getEol(), rtrim($result)), $this->wrapSize, null));
             }
         }
 
-        return $script;
+        return $result;
+    }
+
+    /**
+     * Set position debugging.
+     *
+     * @param bool $debug
+     */
+    public static function setPositionDebug($debug)
+    {
+        self::$positionDebug = $debug;
     }
 }

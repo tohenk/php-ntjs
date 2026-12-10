@@ -30,6 +30,7 @@ use PHPUnit\Framework\TestCase;
 use NTLAB\JS\DependencyResolver;
 use NTLAB\JS\Manager;
 use NTLAB\JS\Backend;
+use NTLAB\JS\Repository;
 use NTLAB\JS\Script;
 use NTLAB\JS\Util\Escaper;
 use NTLAB\JS\Test\Script\TestScript;
@@ -42,6 +43,7 @@ class ScriptTest extends TestCase
             ->setBackend(new Backend())
             ->addResolver(new DependencyResolver('NTLAB\JS\Test\Script'));
         Escaper::setEol("\r\n");
+        Repository::setPositionDebug(false);
     }
 
     public function testCreate()

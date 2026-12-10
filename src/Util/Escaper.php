@@ -91,7 +91,7 @@ class Escaper
                         $numKeys = false;
                         $akey = $k;
                         // quote key if contain special characters
-                        if (preg_match('/[\.\+\-\[\]\/\s]/', $akey)) {
+                        if (preg_match('/(^[0-9]|[\.\+\-\[\]\/\s])/', $akey)) {
                             $akey = '\''.$akey.'\'';
                         }
                         $result = $akey.(!$fn ? ': ' : '');

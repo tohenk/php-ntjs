@@ -39,19 +39,20 @@ class EscaperTest extends TestCase
 
     public function testEscapeValue()
     {
-        $this->assertEquals('null', Escaper::escapeValue(null, true), 'Proper escape value of null');
-        $this->assertEquals('true', Escaper::escapeValue(true, true), 'Proper escape value of boolean');
-        $this->assertEquals('49', Escaper::escapeValue(49, true), 'Proper escape value of integer');
-        $this->assertEquals('49.5', Escaper::escapeValue(49.5, true), 'Proper escape value of float');
-        $this->assertEquals('\'49\'', Escaper::escapeValue('49', true), 'Proper escape value of numeric string');
-        $this->assertEquals("'It\'s me'", Escaper::escapeValue('It\'s me', true), 'Proper escape value of string');
+        $this->assertEquals('null', Escaper::escapeValue(null, true), 'Properly escape value of null');
+        $this->assertEquals('true', Escaper::escapeValue(true, true), 'Properly escape value of boolean');
+        $this->assertEquals('49', Escaper::escapeValue(49, true), 'Properly escape value of integer');
+        $this->assertEquals('49.5', Escaper::escapeValue(49.5, true), 'Properly escape value of float');
+        $this->assertEquals('\'49\'', Escaper::escapeValue('49', true), 'Properly escape value of numeric string');
+        $this->assertEquals("'It\'s me'", Escaper::escapeValue('It\'s me', true), 'Properly escape value of string');
     }
 
     public function testEscape()
     {
-        $this->assertEquals('{}', Escaper::escape([]), 'Proper escape empty array');
-        $this->assertEquals("[1, 'test']", Escaper::escape([1, 'test'], null, 0, true), 'Proper escape numeric indexed array');
-        $this->assertEquals("{me: 'test', you: 100}", Escaper::escape(['me' => 'test', 'you' => 100], null, 0, true), 'Proper escape indexed array');
+        $this->assertEquals('{}', Escaper::escape([]), 'Properly escape empty array');
+        $this->assertEquals("[1, 'test']", Escaper::escape([1, 'test'], null, 0, true), 'Properly escape numeric indexed array');
+        $this->assertEquals("{me: 'test', key1: 'value 1', '9ine': 9, 'some key': 'some value'}",
+            Escaper::escape(['me' => 'test', 'key1' => 'value 1', '9ine' => 9, 'some key' => 'some value'], null, 0, true), 'Properly escape indexed array');
     }
 
     public function testNesting()
@@ -65,6 +66,6 @@ EOF
             , Escaper::escape([
                 'test' => JSValue::createRaw('function() {}'),
                 'testFn' => 'function(a, b) {}'
-            ]), 'Proper escape nested');
+            ]), 'Properly escape nested');
     }
 }
